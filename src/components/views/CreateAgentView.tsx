@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Agent } from '../../types';
+import { generateAgentWithAi } from '../../services/aiService';
 import { Sparkles, Bot, Shield, Check, ArrowRight, RefreshCw, Cpu, Wrench } from 'lucide-react';
 
 interface CreateAgentViewProps {
@@ -31,13 +32,7 @@ export const CreateAgentView: React.FC<CreateAgentViewProps> = ({ onSaveAgent, s
 
     setLoading(true);
     try {
-      const res = await fetch('/api/agents/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ description: prompt }),
-      });
-      const data = await res.json();
-      const config = data.fallback || data;
+      const config = await generateAgentWithAi(prompt);
 
       setFormData({
         name: config.name || 'Agente Nexus',
