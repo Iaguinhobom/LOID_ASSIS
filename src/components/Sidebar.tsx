@@ -13,7 +13,8 @@ import {
   Settings, 
   Radio,
   Terminal,
-  X
+  X,
+  Download
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -130,6 +131,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab, act
           <div className="text-[10px] text-zinc-400 font-mono">
             Router: <span className="text-red-400">Gemini 3.5 Flash-Lite</span>
           </div>
+          <a
+            href="/loid_nexus.zip"
+            download="loid_nexus.zip"
+            className="w-full mt-3 flex items-center justify-center gap-2 py-2 px-3 bg-red-950/40 hover:bg-red-900/50 border border-red-500/30 rounded-lg text-xs font-semibold text-red-200 transition-colors shadow-lg"
+          >
+            <Download className="w-3.5 h-3.5 text-red-400" />
+            <span>Baixar Código (.ZIP)</span>
+          </a>
         </div>
       </aside>
     </>
