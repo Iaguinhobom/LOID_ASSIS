@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --nexus-bg: #06070b;
+  --nexus-panel: rgba(14, 15, 22, 0.76);
+  --nexus-line: rgba(255, 255, 255, 0.075);
+  --nexus-red: #e44757;
+  --nexus-red-soft: rgba(228, 71, 87, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(228, 71, 87, 0.38) rgba(255, 255, 255, 0.035);
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--nexus-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: #f4f4f5;
+  background:
+    radial-gradient(ellipse at 14% 0%, rgba(117, 24, 43, 0.16), transparent 34rem),
+    radial-gradient(ellipse at 88% 42%, rgba(44, 42, 90, 0.12), transparent 38rem),
+    #06070b;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 18%, black 8%, transparent 76%);
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+::selection { color: #fff; background: rgba(203, 47, 67, 0.55); }
+
+.nexus-shell {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+  overflow: clip;
+  color: #f4f4f5;
+  background: transparent !important;
+}
+
+.nexus-shell::before {
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 8% 20%, rgba(169, 35, 58, 0.11), transparent 30%),
+    radial-gradient(ellipse at 90% 76%, rgba(80, 72, 150, 0.10), transparent 34%),
+    radial-gradient(ellipse at 55% 0%, rgba(255, 255, 255, 0.025), transparent 45%);
+  filter: blur(12px);
+}
+
+.nexus-sidebar {
+  background: rgba(7, 8, 13, 0.82) !important;
+  border-right: 1px solid var(--nexus-line) !important;
+  box-shadow: 18px 0 70px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+}
+.nexus-sidebar > div:first-child { border-bottom-color: rgba(255, 255, 255, 0.07) !important; }
+
+.nexus-topbar {
+  background: rgba(8, 9, 14, 0.72) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075) !important;
+  box-shadow: 0 12px 42px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(28px) saturate(155%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+}
+
+.nexus-main { position: relative; min-width: 0; background: transparent !important; }
+.nexus-main > div { animation: nexus-enter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+
+.nexus-main [class*="bg-[#0b0b0f]"] {
+  background: linear-gradient(145deg, rgba(20, 21, 30, 0.88), rgba(10, 11, 17, 0.82)) !important;
+  border-color: rgba(255, 255, 255, 0.085) !important;
+  border-radius: 1.1rem;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease, background 220ms ease;
+}
+.nexus-main [class*="bg-[#0b0b0f]"]:hover {
+  border-color: rgba(228, 71, 87, 0.28) !important;
+  box-shadow: 0 20px 58px rgba(0, 0, 0, 0.26), 0 0 34px rgba(228, 71, 87, 0.045);
+}
+.nexus-main [class*="bg-[#050507]"] {
+  background: rgba(7, 8, 13, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.nexus-main [class*="border-zinc-800"] { border-color: rgba(255, 255, 255, 0.085) !important; }
+.nexus-main [class*="bg-zinc-900"] { background-color: rgba(25, 26, 35, 0.72) !important; }
+
+.nexus-main button {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.nexus-main button:not(:disabled):hover { transform: translateY(-1px); }
+.nexus-main button:focus-visible,
+.nexus-topbar button:focus-visible,
+.nexus-sidebar button:focus-visible,
+.nexus-main input:focus-visible,
+.nexus-main textarea:focus-visible,
+.nexus-main select:focus-visible {
+  outline: 2px solid rgba(242, 92, 108, 0.8);
+  outline-offset: 3px;
+}
+.nexus-main input, .nexus-main textarea, .nexus-main select {
+  border-color: rgba(255, 255, 255, 0.11);
+  background-color: rgba(13, 14, 21, 0.82);
+}
+.nexus-main input:focus, .nexus-main textarea:focus, .nexus-main select:focus {
+  border-color: rgba(236, 79, 98, 0.72);
+  box-shadow: 0 0 0 4px rgba(228, 71, 87, 0.10);
+  outline: none;
+}
+
+.nexus-hero {
+  isolation: isolate;
+  border-color: rgba(228, 71, 87, 0.28) !important;
+  background:
+    radial-gradient(ellipse at 84% 15%, rgba(194, 49, 70, 0.20), transparent 28rem),
+    radial-gradient(ellipse at 100% 100%, rgba(79, 65, 135, 0.16), transparent 30rem),
+    linear-gradient(115deg, rgba(34, 13, 22, 0.96), rgba(13, 14, 21, 0.96) 56%, rgba(8, 9, 14, 0.97)) !important;
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.32), 0 0 50px rgba(228, 71, 87, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+}
+.nexus-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.52;
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.035) 48%, transparent 68%);
+  transform: translateX(-24%);
+  animation: nexus-sheen 13s ease-in-out infinite;
+}
+.nexus-hero h1 { letter-spacing: -0.045em; line-height: 1.08; text-wrap: balance; }
+.nexus-main h2, .nexus-main h3, .nexus-main h4 { text-wrap: balance; }
+
+.nexus-shell .custom-scrollbar::-webkit-scrollbar { width: 7px; height: 7px; }
+.nexus-shell .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.025); border-radius: 99px; }
+.nexus-shell .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(228, 71, 87, 0.28);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 99px;
+}
+
+@keyframes nexus-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes nexus-sheen {
+  0%, 72%, 100% { transform: translateX(-24%); opacity: 0.25; }
+  82% { transform: translateX(24%); opacity: 0.65; }
+}
+
+@media (max-width: 767px) {
+  .nexus-main > div { padding-left: 1rem !important; padding-right: 1rem !important; padding-top: 1.25rem !important; padding-bottom: 1.75rem !important; }
+  .nexus-hero { border-radius: 1.35rem !important; padding: 1.35rem !important; }
+  .nexus-hero h1 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
+  .nexus-sidebar { width: min(19rem, 88vw) !important; }
+  .nexus-topbar { min-height: 4.25rem; height: auto !important; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
