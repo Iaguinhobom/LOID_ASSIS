@@ -1,0 +1,6 @@
+{
+  "name": "LOID NEXUS",
+  "description": "Plataforma avançada de criação e gerenciamento de agentes de inteligência artificial com roteador multimodelo, central de ferramentas e motores de execução.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
